@@ -1,0 +1,106 @@
+{
+  "dataset": "WR_rebuild/outputs/mf6_highcontrast_physics_surrogate/data/mf6_pilot_dataset.npz",
+  "checkpoint": "WR_rebuild/outputs/mf6_highcontrast_physics_surrogate/checkpoints/mf6_pilot_unet.pt",
+  "archive_equal": true,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "python": "3.14.3",
+  "pyro": "1.9.1",
+  "numpy": "2.5.3",
+  "normalization": "release ensure_train_normalization_stats in memory; forward uses frozen checkpoint stats",
+  "checkpoint_stats": {
+    "x_mean": [
+      0.35431724786758423,
+      7.659386028535664e-06,
+      10.061103820800781,
+      1.0,
+      0.006666666828095913,
+      0.006666666828095913
+    ],
+    "x_std": [
+      1.4105945825576782,
+      0.0004964960389770567,
+      1.1390336751937866,
+      9.999999974752427e-07,
+      0.0813780352473259,
+      0.0813780352473259
+    ],
+    "head_mean": 5.671178817749023,
+    "head_std": 2.837212324142456,
+    "logk_mean": 0.35431724786758423,
+    "logk_std": 1.4105943441390991
+  },
+  "training_cases": 150,
+  "train_mean": 0.35413646140997856,
+  "train_sd": 1.403360401365455,
+  "cases": [
+    50,
+    51,
+    52,
+    53,
+    54,
+    105,
+    106,
+    107,
+    108,
+    109,
+    160,
+    161,
+    162,
+    163,
+    164
+  ],
+  "grid": [
+    150,
+    150
+  ],
+  "n_k_obs": [
+    40,
+    100,
+    231
+  ],
+  "rank": 64,
+  "n_inducing": 900,
+  "common_design_seed": 20260926,
+  "scale": "rho * sqrt(eigenvalue) / sqrt(sum(eigenvalues))",
+  "common_layout": "default_rng(20260926 + 1009 * case_position), 231 K then 900 nested heads",
+  "svi": "AutoDiagonalNormal, one pathwise Trace ELBO particle, Adam lr=0.035, 500 updates, 200 draws",
+  "precision": "float32 forward and fitting, float64 metric reductions",
+  "timing": "CUDA synchronized wall seconds, warm, fit and posterior field propagation through mean/SD and K quantiles, excluding setup, scores and I/O",
+  "study": "R3 nested direct conductivity observations",
+  "start": "2026-12-14T19:21:14.877608+08:00",
+  "archive_inputs": "../exp_ac/block_a_inputs",
+  "basis": "nk_inputs/basis_20260926_lc12.npz",
+  "layout": "First N_K of the archived 231 in order, first 300 of the archived 900 heads, no redraw or added noise",
+  "idw": "ln K, inverse squared distance to up to 12 nearest observations in each prefix",
+  "seeds": [
+    20260927,
+    20260928,
+    20260929
+  ],
+  "fit_seed": "seed + 37 * case_id + n_head_obs",
+  "n_head_obs": [
+    0,
+    300
+  ],
+  "rho": [
+    0.18,
+    1.0
+  ],
+  "lc": 12,
+  "sigma_k": 0.2,
+  "sigma_h": 0.3,
+  "steps": 500,
+  "lr": 0.035,
+  "draws": 200,
+  "coverage": "All grid cells, inclusive mean +/- 1.96 population SD and empirical 2.5th to 97.5th percentiles, linear interpolation",
+  "planned_fits": 540,
+  "end": "2026-12-14T19:26:56.348619+08:00",
+  "fits": 540,
+  "new_fits": 540,
+  "resumed_local_fits": 0,
+  "wall_seconds": 344.1225925000035,
+  "fit_seconds": 334.3441403998877,
+  "peak_allocated_MiB": 707.08203125
+}

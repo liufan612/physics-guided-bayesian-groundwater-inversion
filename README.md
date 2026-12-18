@@ -4,6 +4,14 @@ Synthetic data, model checkpoints, and executable code accompanying “Beyond Hy
 
 The workflow generates heterogeneous conductivity fields, solves the groundwater flow equation with MODFLOW 6, trains a differentiable physics-guided U-Net, and estimates latent conductivity coefficients with stochastic variational inference. A shared-posterior NUTS benchmark supports comparison of posterior means, spread, and coefficient dependence.
 
+## R3 synthetic experiments and data
+
+[Version 1.1.0](https://github.com/liufan612/physics-guided-bayesian-groundwater-inversion/releases/tag/v1.1.0) adds [scripts, results, figure source data and verification instructions](R3/README.md). Run `python -B R3/verify.py` with NumPy to check the archived results on CPU. Three optional release assets contain the synthetic posterior files for 1,122 fits.
+
+The main forward checkpoint was selected at epoch 96, before physics penalties began at epoch 120. The separate cosine-ramp experiment selected epoch 178. Both the original forward and sparse inverse checkpoints used the 15 evaluation cases for selection. These results describe a shared synthetic benchmark.
+
+The original [v1.0.1 release](https://github.com/liufan612/physics-guided-bayesian-groundwater-inversion/releases/tag/v1.0.1) remains available. The single-case example below uses that baseline protocol.
+
 ## Installation
 
 Use Python 3.11 and install the Python dependencies.
@@ -12,7 +20,7 @@ Use Python 3.11 and install the Python dependencies.
 python -m pip install -r requirements.txt
 ```
 
-The archived GPU experiment used PyTorch 2.9.1 with CUDA 12.8 and an NVIDIA GeForce RTX 5060. Install the appropriate PyTorch build for your hardware from [PyTorch](https://pytorch.org/get-started/locally/). The code also supports CPU execution.
+The baseline GPU experiment used PyTorch 2.9.1 with CUDA 12.8 and an NVIDIA GeForce RTX 5060. Install the appropriate PyTorch build for your hardware from [PyTorch](https://pytorch.org/get-started/locally/). The baseline example also supports CPU execution. Several R3 fitting scripts require CUDA.
 
 Data generation requires MODFLOW 6. The study used version 6.7.0. Download the executable for your operating system from the [official MODFLOW 6 releases](https://github.com/MODFLOW-USGS/modflow6/releases). Supply its local path through `--mf6`.
 
@@ -93,4 +101,4 @@ The scripts directory also contains the original forward-baseline, common-prior 
 
 ## Citation and license
 
-Version 1.0.1 is described in `CITATION.cff`. Cite the versioned release when reusing the code, synthetic data, or checkpoints. The repository is distributed under the MIT license in `LICENSE`.
+Version 1.1.0 is described in `CITATION.cff`. Cite the versioned release when reusing the code, synthetic data, or checkpoints. The repository is distributed under the MIT license in `LICENSE`.

@@ -1,0 +1,31 @@
+{
+  "name": "hard_dynamic_ramp",
+  "seconds": 369.1594284999883,
+  "composite": {
+    "epoch": 215,
+    "factor": 1.0,
+    "train_loss": 0.04877345137298107,
+    "eval_rmse": 0.5068264027436574,
+    "eval_pde": 332.4716957092285,
+    "eval_bc": 2.30989268612872e-15,
+    "composite": 0.6730622505982722
+  },
+  "eval_rmse": {
+    "epoch": 217,
+    "factor": 1.0,
+    "train_loss": 0.05154682936146855,
+    "eval_rmse": 0.4947928468386332,
+    "eval_pde": 434.18238677978513,
+    "eval_bc": 2.30989268612872e-15,
+    "composite": 0.7118840402285262
+  },
+  "unrestricted": {
+    "epoch": 215,
+    "factor": 1.0,
+    "train_loss": 0.04877345137298107,
+    "eval_rmse": 0.5068264027436574,
+    "eval_pde": 332.4716957092285,
+    "eval_bc": 2.30989268612872e-15,
+    "composite": 0.6730622505982722
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "seed": 20260625,
+  "config": {
+    "nrow": 150,
+    "ncol": 150,
+    "delr": 40.0,
+    "delc": 40.0,
+    "n_train_per_scenario": 50,
+    "n_eval_per_scenario": 5,
+    "seed": 20260625,
+    "epochs": 220,
+    "batch_size": 3,
+    "lr": 0.0008,
+    "lam_pde": 1e-05,
+    "lam_bc": 0.2,
+    "pde_warmup_epochs": 120,
+    "base_channels": 32,
+    "residual_scale": 0.7,
+    "kl_rank": 96,
+    "kl_n_inducing": 900,
+    "kl_length_scale": 12.0,
+    "svi_steps": 900,
+    "posterior_samples": 60,
+    "map_lr": 0.04,
+    "head_obs_counts": [
+      40,
+      160,
+      300
+    ],
+    "k_obs_count": 231,
+    "head_noise": 0.1,
+    "logk_noise": 0.3,
+    "right_head": 1.0,
+    "recharge_rate": 1e-05,
+    "use_wells": true,
+    "n_wells_min": 4,
+    "n_wells_max": 6,
+    "well_flux_abs_min": 20.0,
+    "well_flux_abs_max": 80.0,
+    "n_inversion_stresses": 1,
+    "logk_contrast": 1.85,
+    "scenarios": [
+      "smooth",
+      "mixed",
+      "stripe"
+    ]
+  },
+  "archived_stats": {
+    "x_mean": [
+      0.35431724786758423,
+      7.659386028535664e-06,
+      10.061103820800781,
+      1.0,
+      0.006666666828095913,
+      0.006666666828095913
+    ],
+    "x_std": [
+      1.4105945825576782,
+      0.0004964960389770567,
+      1.1390336751937866,
+      9.999999974752427e-07,
+      0.0813780352473259,
+      0.0813780352473259
+    ],
+    "head_mean": 5.671178817749023,
+    "head_std": 2.837212324142456,
+    "logk_mean": 0.35431724786758423,
+    "logk_std": 1.4105943441390991
+  },
+  "normalization_check": {
+    "train": {
+      "logk_mean": 0.35413646697998047,
+      "head_mean": 5.659744739532471
+    },
+    "all": {
+      "logk_mean": 0.35431724786758423,
+      "head_mean": 5.671178817749023
+    }
+  },
+  "device": "NVIDIA GeForce RTX 5060",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "train_count": 150,
+  "eval_cases": [
+    50,
+    51,
+    52,
+    53,
+    54,
+    105,
+    106,
+    107,
+    108,
+    109,
+    160,
+    161,
+    162,
+    163,
+    164
+  ]
+}

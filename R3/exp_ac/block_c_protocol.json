@@ -1,0 +1,113 @@
+{
+  "dataset": "WR_rebuild/outputs/mf6_highcontrast_physics_surrogate/data/mf6_pilot_dataset.npz",
+  "checkpoint": "checkpoints/mf6_pilot_unet.pt",
+  "archive_equal": true,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "python": "3.11.14",
+  "pyro": "1.9.1",
+  "numpy": "2.3.5",
+  "normalization": "release ensure_train_normalization_stats in memory; forward uses frozen checkpoint stats",
+  "checkpoint_stats": {
+    "x_mean": [
+      0.35431724786758423,
+      7.659386028535664e-06,
+      10.061103820800781,
+      1.0,
+      0.006666666828095913,
+      0.006666666828095913
+    ],
+    "x_std": [
+      1.4105945825576782,
+      0.0004964960389770567,
+      1.1390336751937866,
+      9.999999974752427e-07,
+      0.0813780352473259,
+      0.0813780352473259
+    ],
+    "head_mean": 5.671178817749023,
+    "head_std": 2.837212324142456,
+    "logk_mean": 0.35431724786758423,
+    "logk_std": 1.4105943441390991
+  },
+  "training_cases": 150,
+  "train_mean": 0.35413646140997856,
+  "train_sd": 1.403360401365455,
+  "cases": [
+    50,
+    51,
+    52,
+    53,
+    54,
+    105,
+    106,
+    107,
+    108,
+    109,
+    160,
+    161,
+    162,
+    163,
+    164
+  ],
+  "grid": [
+    150,
+    150
+  ],
+  "n_k_obs": 231,
+  "rank": 64,
+  "n_inducing": 900,
+  "common_design_seed": 20260926,
+  "scale": "rho * sqrt(eigenvalue) / sqrt(sum(eigenvalues))",
+  "common_layout": "default_rng(20260926 + 1009 * case_position), 231 K then 900 nested heads",
+  "svi": "AutoDiagonalNormal, one pathwise Trace ELBO particle, Adam lr=0.035, 500 updates, 200 draws",
+  "precision": "float32 forward and fitting, float64 metric reductions",
+  "timing": "CUDA synchronized wall seconds, warm, fit and posterior field propagation through mean/SD and K quantiles, excluding setup, scores and I/O",
+  "seed": 20260927,
+  "n_head": 300,
+  "rho": 0.18,
+  "lc": 12,
+  "sigma_k": 0.2,
+  "sigma_head": 0.3,
+  "es_mda": {
+    "members": 200,
+    "inflations": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "observation_perturbation_sd": "sqrt(4) * sigma"
+  },
+  "randomized_map": {
+    "members": 40,
+    "steps": 500,
+    "adam_lr": 0.04,
+    "initialization": "z0",
+    "objective": "0.5 * (sum(((G(z)-ystar)/sigma)^2) + sum((z-z0)^2))"
+  },
+  "inverse_checkpoint": "WR_rebuild/outputs/sparse_head_inverse_highcontrast_k231_h300_e60/checkpoints/sparse_head_inverse_unet.pt",
+  "inverse_weights_archive_equal": true,
+  "figure_seed": 20260625,
+  "figure_observations": "default_rng(20260625 + 919), 231 K then 300 h for every eval case",
+  "figure_normalization": "original six-channel stats.json for sparse_inverse_prior",
+  "seed_rule": "20260927 + 37*case_id + 300 + method offsets 0/200000/300000; +400000 on Figure 8",
+  "start": "2026-12-14T16:31:09.639922+08:00",
+  "figure_checks": {
+    "50": {
+      "idw_layout_max_abs_error": 0.0
+    },
+    "105": {
+      "idw_layout_max_abs_error": 0.0
+    },
+    "160": {
+      "idw_layout_max_abs_error": 0.0,
+      "prior_max_abs_error": 0.0
+    }
+  },
+  "end": "2026-12-14T16:42:47.619795+08:00",
+  "fits": 51,
+  "fit_seconds": 679.7392278001644,
+  "peak_allocated_MiB": 2187.68798828125
+}

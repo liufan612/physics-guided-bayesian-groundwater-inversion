@@ -1,0 +1,67 @@
+{
+  "target": {
+    "case_id": 105,
+    "dataset_index": 105,
+    "scenario": "mixed",
+    "n_k_observations": 231,
+    "n_head_observations": 300,
+    "latent_rank": 64,
+    "kl_inducing": 900,
+    "kl_length_scale": 12.0,
+    "residual_scale": 0.18,
+    "sigma_k": 0.2,
+    "sigma_h": 0.3,
+    "latent_prior": "z ~ Normal(0, I)",
+    "likelihood": "Normal K likelihood plus Normal hydraulic-head likelihood",
+    "physics_residual_in_inversion": false,
+    "shared_hashes": {
+      "dataset": "0bbec9214af5c6fa665d79d07e472ad1c50d2e2ddcfe7da4b2638459fc040896",
+      "surrogate_checkpoint": "5abf2b2db5bc8f64c82466c82810e7138d7b4e68a26a10bda5fdf367b8d1f2a4",
+      "inverse_prior_checkpoint": "fdb794f6710b426704260ab58fe5d440ea547dd6c179492082ac8d9ea0132127",
+      "truth_logk": "53289e1754067c18e906d7d6400ec89c08395cd6ce576b10649da8ac71f25e78",
+      "truth_head": "dc532986beadb0affbeb274a77153dcf47d33bc16f4b201c2b3825b3aab6606f",
+      "prior_mean": "7662be9ec76b61db713af626410c6e141239e394b2e301547e5ee2eb0584a8b5",
+      "basis": "e1f78b70c7e48ae246bc270022e02d32d868df2a49d0ec44d4a86500c6e37779",
+      "eigenvalues": "4b8973d2ddca688cc9bd22f35403214953fce000871526241330acbd2f8ceadd",
+      "k_observation_indices": "c5172d83cf70936dc4388972320ca110dfd14f824466ef90cede60d4e1f499c0",
+      "head_observation_indices": "f8d358619701129b6ec71f1308e200ac02fb45b8ccc49b33179084a7887abf2a",
+      "k_observation_values": "29b6e928806acd248afecb8527995a829d05eacb2019c33d710248c22fccabf0",
+      "head_observation_values": "5ab425669c3c0d7fbac3011d654c059833013c5267fd817de3a1c05d16f97a5b"
+    }
+  },
+  "svi": {
+    "steps": 500,
+    "learning_rate": 0.035,
+    "guide": "AutoDiagonalNormal",
+    "posterior_samples": 5000
+  },
+  "mcmc": {
+    "algorithm": "NUTS",
+    "chains": 4,
+    "warmup_steps_per_chain": 1000,
+    "retained_samples_per_chain": 2000,
+    "target_accept": 0.8,
+    "max_tree_depth": 10,
+    "chain_execution": "sequential on one GPU"
+  },
+  "common_analysis_draws_requested": 5000,
+  "seed": 20260625,
+  "hardware": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.14 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 18:30:03) [MSC v.1929 64 bit (AMD64)]",
+    "torch": "2.9.1+cu128",
+    "pyro": "1.9.1",
+    "device": "cuda",
+    "cpu_count": 14,
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "gpu_total_memory_bytes": 8546484224,
+    "cuda_runtime": "12.8"
+  },
+  "surrogate_metrics": {
+    "best_eval_rmse": 0.4824140389760335,
+    "ckpt": "WR_rebuild/outputs/mf6_highcontrast_physics_surrogate/checkpoints/mf6_pilot_unet.pt"
+  },
+  "svi_target_checksum": "dbdc76eabd0d1b620645aa549ead5eb5939eba86209d63d67ee1807054dcdeda",
+  "mcmc_target_checksum": "dbdc76eabd0d1b620645aa549ead5eb5939eba86209d63d67ee1807054dcdeda",
+  "target_identity_verified": true
+}

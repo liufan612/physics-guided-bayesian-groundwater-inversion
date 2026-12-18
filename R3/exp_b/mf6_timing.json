@@ -1,0 +1,61 @@
+{
+  "flopy": "3.10.0",
+  "timestamp": "2026-12-14T17:20:39.740956+08:00",
+  "representative_calls": [
+    {
+      "case_id": 50,
+      "scenario": "smooth",
+      "split": "eval",
+      "representative": true,
+      "wells": 6,
+      "forward_s": 0.39096620003692806,
+      "head_rmse_vs_archive_m": 0.0,
+      "normal_termination": true,
+      "mf6_reported_time": "0.194 Seconds"
+    },
+    {
+      "case_id": 105,
+      "scenario": "mixed",
+      "split": "eval",
+      "representative": true,
+      "wells": 4,
+      "forward_s": 0.5164050000021234,
+      "head_rmse_vs_archive_m": 0.0,
+      "normal_termination": true,
+      "mf6_reported_time": "0.357 Seconds"
+    },
+    {
+      "case_id": 160,
+      "scenario": "stripe",
+      "split": "eval",
+      "representative": true,
+      "wells": 4,
+      "forward_s": 0.37901410000631586,
+      "head_rmse_vs_archive_m": 0.0,
+      "normal_termination": true,
+      "mf6_reported_time": "0.165 Seconds"
+    }
+  ],
+  "normal_terminations": 165,
+  "raw_array_max_abs_differences": {
+    "x": 0.0,
+    "logk": 0.0,
+    "head": 0.0
+  },
+  "mean_three_forward_s": 0.42879510001512244,
+  "projected_165_forward_s": 70.7511915024952,
+  "measured_165_forward_sum_s": 66.40332580037648,
+  "measured_mean_forward_s": 0.4024443987901605,
+  "measured_generation_total_s": 69.40131929999916,
+  "generation_overhead_s": 2.9979934996226802,
+  "full_generation_scope": "Input generation, 165 FloPy setups, writes, serial MF6 runs, head reads, stacking, stats and compressed dataset output.",
+  "per_forward_scope": "run_mf6_case wall time including FloPy, file I/O, MF6 and head read.",
+  "archived_retraining_s": 116.32912182807922,
+  "epochs": 220,
+  "training_cases": 150,
+  "selection_cases": 15,
+  "offline_by_projection_s": 187.08031333057443,
+  "offline_forward_sum_plus_training_s": 182.7324476284557,
+  "offline_full_s": 185.73044112807838,
+  "training_scope": "Archived RTX 5060 retraining on the saved dataset. Original training wall time unknown."
+}

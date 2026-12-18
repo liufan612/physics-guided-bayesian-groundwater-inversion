@@ -1,0 +1,17 @@
+{
+  "50": {
+    "flopy_truth_rmse_m": 6.362297553897043e-08,
+    "template_truth_rmse_m": 6.361304763448009e-08,
+    "template_vs_flopy_m": 1.1239159602905075e-08
+  },
+  "105": {
+    "flopy_truth_rmse_m": 9.010624281342597e-08,
+    "template_truth_rmse_m": 8.972693514948066e-08,
+    "template_vs_flopy_m": 2.1909155451600107e-08
+  },
+  "160": {
+    "flopy_truth_rmse_m": 5.5936700041350604e-08,
+    "template_truth_rmse_m": 5.596492097046615e-08,
+    "template_vs_flopy_m": 1.31790828321592e-08
+  }
+}

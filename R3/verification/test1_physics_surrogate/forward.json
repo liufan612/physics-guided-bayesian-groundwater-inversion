@@ -1,0 +1,150 @@
+{
+  "runs": [
+    {
+      "name": "joint_from_ep1",
+      "seconds": 137.48209529998712,
+      "composite": {
+        "epoch": 208,
+        "factor": 1.0,
+        "train_loss": 0.04929628600366413,
+        "eval_rmse": 0.5133334696292877,
+        "eval_pde": 393.259049987793,
+        "eval_bc": 0.0075645984150469305,
+        "composite": 0.7114759143061936
+      },
+      "eval_rmse": {
+        "epoch": 106,
+        "factor": 1.0,
+        "train_loss": 0.05113021794706583,
+        "eval_rmse": 0.49923468033472695,
+        "eval_pde": 483.3474365234375,
+        "eval_bc": 0.0063291002530604604,
+        "composite": 0.7421742186470578
+      },
+      "unrestricted": {
+        "epoch": 96,
+        "factor": 1.0,
+        "train_loss": 0.04866795517504215,
+        "eval_rmse": 0.5014406045277914,
+        "eval_pde": 380.82117919921876,
+        "eval_bc": 0.006885099038481712,
+        "composite": 0.6932282139350971
+      }
+    },
+    {
+      "name": "dynamic_ramp",
+      "seconds": 132.8050898000365,
+      "composite": {
+        "epoch": 178,
+        "factor": 1.0,
+        "train_loss": 0.04705807581543922,
+        "eval_rmse": 0.5004735827445984,
+        "eval_pde": 316.5999465942383,
+        "eval_bc": 0.004139313520863652,
+        "composite": 0.6596014187458903
+      },
+      "eval_rmse": {
+        "epoch": 126,
+        "factor": 1.0,
+        "train_loss": 0.04480053335428238,
+        "eval_rmse": 0.4798848628997803,
+        "eval_pde": 681.1198165893554,
+        "eval_bc": 0.004118036245927215,
+        "composite": 0.8212683784436434
+      },
+      "unrestricted": {
+        "epoch": 178,
+        "factor": 1.0,
+        "train_loss": 0.04705807581543922,
+        "eval_rmse": 0.5004735827445984,
+        "eval_pde": 316.5999465942383,
+        "eval_bc": 0.004139313520863652,
+        "composite": 0.6596014187458903
+      }
+    },
+    {
+      "name": "hard_dynamic_ramp",
+      "seconds": 369.1594284999883,
+      "composite": {
+        "epoch": 215,
+        "factor": 1.0,
+        "train_loss": 0.04877345137298107,
+        "eval_rmse": 0.5068264027436574,
+        "eval_pde": 332.4716957092285,
+        "eval_bc": 2.30989268612872e-15,
+        "composite": 0.6730622505982722
+      },
+      "eval_rmse": {
+        "epoch": 217,
+        "factor": 1.0,
+        "train_loss": 0.05154682936146855,
+        "eval_rmse": 0.4947928468386332,
+        "eval_pde": 434.18238677978513,
+        "eval_bc": 2.30989268612872e-15,
+        "composite": 0.7118840402285262
+      },
+      "unrestricted": {
+        "epoch": 215,
+        "factor": 1.0,
+        "train_loss": 0.04877345137298107,
+        "eval_rmse": 0.5068264027436574,
+        "eval_pde": 332.4716957092285,
+        "eval_bc": 2.30989268612872e-15,
+        "composite": 0.6730622505982722
+      }
+    }
+  ],
+  "references": [
+    {
+      "name": "epoch96",
+      "epoch": 96,
+      "path": "WR_rebuild/outputs/mf6_highcontrast_physics_surrogate/checkpoints/mf6_pilot_unet.pt",
+      "archived": {
+        "eval_rmse": 0.4824140389760335,
+        "eval_pde": 32801.703515625,
+        "eval_bc": 0.004018898960202933,
+        "composite": 16.884069576580576
+      },
+      "rerun": {
+        "eval_rmse": 0.48241682251294454,
+        "eval_pde": 32805.0416015625,
+        "eval_bc": 0.0040192306507378815,
+        "composite": 16.885741469424342
+      }
+    },
+    {
+      "name": "PI_UNet_PDE_BC",
+      "epoch": 199,
+      "path": "R3/exp_b/weights/soft.pt",
+      "archived": {
+        "eval_rmse": 0.49465783437093097,
+        "eval_pde": 430.65137939453126,
+        "eval_bc": 0.00240425574593246,
+        "composite": 0.7104643752173831
+      },
+      "rerun": {
+        "eval_rmse": 0.494655187924703,
+        "eval_pde": 430.25830841064453,
+        "eval_bc": 0.0024048980325460435,
+        "composite": 0.7102653217365344
+      }
+    },
+    {
+      "name": "Hard-BC",
+      "epoch": 208,
+      "path": "R3/exp_b/weights/hard.pt",
+      "archived": {
+        "eval_rmse": 0.4925174673398336,
+        "eval_pde": 517.0719436645508,
+        "eval_bc": 2.3098926437770724e-15,
+        "composite": 0.7510534391721094
+      },
+      "rerun": {
+        "eval_rmse": 0.49252846439679465,
+        "eval_pde": 516.7722290039062,
+        "eval_bc": 2.30989268612872e-15,
+        "composite": 0.7509145788987481
+      }
+    }
+  ]
+}

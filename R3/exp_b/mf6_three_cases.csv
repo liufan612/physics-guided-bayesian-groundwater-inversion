@@ -1,0 +1,4 @@
+case_id,scenario,split,representative,wells,forward_s,head_rmse_vs_archive_m,normal_termination,mf6_reported_time
+50,smooth,eval,True,6,0.39096620003692806,0.0,True,0.194 Seconds
+105,mixed,eval,True,4,0.5164050000021234,0.0,True,0.357 Seconds
+160,stripe,eval,True,4,0.37901410000631586,0.0,True,0.165 Seconds
