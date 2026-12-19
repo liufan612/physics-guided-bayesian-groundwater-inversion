@@ -1,0 +1,68 @@
+[
+  {
+    "code": "table2_150_joint_svi_base_300_50_20260927"
+  },
+  {
+    "code": "table2_150_es_mda_base_300_50_20260927",
+    "gain_error": 2.24803733850365e-07
+  },
+  {
+    "code": "table2_150_randomized_map_base_300_50_20260927",
+    "members_improved": 40
+  },
+  {
+    "code": "table2_150_joint_svi_base_300_105_20260927"
+  },
+  {
+    "code": "table2_150_es_mda_base_300_105_20260927",
+    "gain_error": 1.1898931573384175e-07
+  },
+  {
+    "code": "table2_150_randomized_map_base_300_105_20260927",
+    "members_improved": 40
+  },
+  {
+    "code": "table2_150_joint_svi_base_300_160_20260927"
+  },
+  {
+    "code": "table2_150_es_mda_base_300_160_20260927",
+    "gain_error": 1.1919721432107622e-07
+  },
+  {
+    "code": "table2_150_randomized_map_base_300_160_20260927",
+    "members_improved": 40
+  },
+  {
+    "code": "table2_150_joint_svi_eff_300_50_20260927"
+  },
+  {
+    "code": "table2_150_es_mda_eff_300_50_20260927",
+    "gain_error": 1.263298043951977e-07
+  },
+  {
+    "code": "table2_150_randomized_map_eff_300_50_20260927",
+    "members_improved": 40
+  },
+  {
+    "code": "table2_150_joint_svi_eff_300_105_20260927"
+  },
+  {
+    "code": "table2_150_es_mda_eff_300_105_20260927",
+    "gain_error": 1.1893695761600043e-07
+  },
+  {
+    "code": "table2_150_randomized_map_eff_300_105_20260927",
+    "members_improved": 40
+  },
+  {
+    "code": "table2_150_joint_svi_eff_300_160_20260927"
+  },
+  {
+    "code": "table2_150_es_mda_eff_300_160_20260927",
+    "gain_error": 1.1862759308201021e-07
+  },
+  {
+    "code": "table2_150_randomized_map_eff_300_160_20260927",
+    "members_improved": 40
+  }
+]

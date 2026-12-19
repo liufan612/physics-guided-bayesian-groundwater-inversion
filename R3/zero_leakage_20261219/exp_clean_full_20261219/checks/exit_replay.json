@@ -1,0 +1,4 @@
+{
+  "cmd": "replay_cpu.py + replay.py --from-maps",
+  "returncode": 0
+}

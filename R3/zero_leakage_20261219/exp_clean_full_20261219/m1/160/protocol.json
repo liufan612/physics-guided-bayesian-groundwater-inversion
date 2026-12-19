@@ -1,0 +1,19 @@
+{
+  "case": 160,
+  "sigma_h": 0.3,
+  "sigma_k": 0.2,
+  "k": 231,
+  "heads": 300,
+  "rho": 0.18,
+  "length": 12,
+  "rank": 64,
+  "basis": "D:\\SCI\\硕士毕业论文\\github_release\\physics-guided-bayesian-groundwater-inversion\\WR_rebuild\\results\\svi_mcmc_benchmark\\figure_source_data\\benchmark_inputs.npz",
+  "prior": "D:\\SCI\\硕士毕业论文\\revised_1214\\r3_work\\exp_diag_clean_20261219\\prior150.pt",
+  "prior_fixed": "D:\\SCI\\硕士毕业论文\\revised_1214\\r3_work\\exp_diag_clean_20261219\\prior_predictions150.npz",
+  "recomputed_max_delta": 0.0,
+  "forward": "D:\\SCI\\硕士毕业论文\\revised_1214\\r3_work\\exp_diag_clean_20261219\\forward150.pt",
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5060",
+  "pyro": "1.9.1",
+  "pid": 5740
+}

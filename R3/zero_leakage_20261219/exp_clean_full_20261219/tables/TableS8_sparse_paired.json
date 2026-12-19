@@ -1,0 +1,32 @@
+[
+  {
+    "metric": "k",
+    "baseline_reduction_pct": -9.116337263807784,
+    "eff_reduction_pct": 2.166932925686823,
+    "eff_minus_base_pp": 11.283270189494607,
+    "eff_minus_base_pp_seed_sd": 0.1817745922762689,
+    "reversed": 1,
+    "base_improved_cases": 5,
+    "eff_improved_cases": 11
+  },
+  {
+    "metric": "head",
+    "baseline_reduction_pct": 33.15801374985377,
+    "eff_reduction_pct": 22.198791292845204,
+    "eff_minus_base_pp": -10.959222457008565,
+    "eff_minus_base_pp_seed_sd": 0.09284788296738881,
+    "reversed": 0,
+    "base_improved_cases": 15,
+    "eff_improved_cases": 15
+  },
+  {
+    "metric": "mf6",
+    "baseline_reduction_pct": -16.498208675255487,
+    "eff_reduction_pct": 8.966560960936242,
+    "eff_minus_base_pp": 25.464769636191733,
+    "eff_minus_base_pp_seed_sd": 1.5675552824408492,
+    "reversed": 1,
+    "base_improved_cases": 7,
+    "eff_improved_cases": 9
+  }
+]

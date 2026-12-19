@@ -1,0 +1,17 @@
+{
+  "chain": 2,
+  "seed": 20261726,
+  "warmup_steps": 1000,
+  "retained_samples": 2000,
+  "target_accept_probability": 0.8,
+  "max_tree_depth": 10,
+  "wall_seconds": 218.776494500009,
+  "warmup_seconds": 66.41949320001004,
+  "sampling_seconds": 152.35700129999896,
+  "pi_unet_inference_evaluations": 40960,
+  "divergence_count": 0,
+  "divergence_indices": [],
+  "acceptance_rate": 1.0,
+  "final_step_size": 0.36242060715541946,
+  "peak_gpu_memory_bytes": 344633856
+}

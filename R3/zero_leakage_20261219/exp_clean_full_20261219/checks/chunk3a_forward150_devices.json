@@ -1,0 +1,182 @@
+[
+  {
+    "case": 50,
+    "method": "idw",
+    "cpu_gpu_field_rmse": 0.0005594934615602998,
+    "cpu_gpu_rmse_delta": 4.213146291109915e-05
+  },
+  {
+    "case": 50,
+    "method": "gp",
+    "cpu_gpu_field_rmse": 0.0005423819912507962,
+    "cpu_gpu_rmse_delta": 3.210405393727633e-05
+  },
+  {
+    "case": 50,
+    "method": "es",
+    "cpu_gpu_field_rmse": 0.0005663854520075316,
+    "cpu_gpu_rmse_delta": 4.527955819255691e-05
+  },
+  {
+    "case": 50,
+    "method": "pinn",
+    "cpu_gpu_field_rmse": 0.0005641422577128653,
+    "cpu_gpu_rmse_delta": 5.4307838484146664e-05
+  },
+  {
+    "case": 50,
+    "method": "es_mda",
+    "cpu_gpu_field_rmse": 0.0005549609317728806,
+    "cpu_gpu_rmse_delta": 3.876584279405293e-05
+  },
+  {
+    "case": 50,
+    "method": "randomized_map",
+    "cpu_gpu_field_rmse": 0.0005662941179035363,
+    "cpu_gpu_rmse_delta": 3.749063278313258e-05
+  },
+  {
+    "case": 50,
+    "method": "vidgp",
+    "cpu_gpu_field_rmse": 0.0005310316736248082,
+    "cpu_gpu_rmse_delta": 3.0813770700022225e-05
+  },
+  {
+    "case": 50,
+    "method": "kldnn",
+    "cpu_gpu_field_rmse": 0.0005450987428783414,
+    "cpu_gpu_rmse_delta": 4.293110174158343e-05
+  },
+  {
+    "case": 50,
+    "method": "picd",
+    "cpu_gpu_field_rmse": 0.0005594617969148613,
+    "cpu_gpu_rmse_delta": 4.128614103893202e-05
+  },
+  {
+    "case": 50,
+    "method": "joint_svi",
+    "cpu_gpu_field_rmse": 0.0005475819933386297,
+    "cpu_gpu_rmse_delta": 4.5189367966047556e-05
+  },
+  {
+    "case": 105,
+    "method": "idw",
+    "cpu_gpu_field_rmse": 0.0004026161521293489,
+    "cpu_gpu_rmse_delta": 2.6621367269497043e-06
+  },
+  {
+    "case": 105,
+    "method": "gp",
+    "cpu_gpu_field_rmse": 0.00042869348284443523,
+    "cpu_gpu_rmse_delta": 5.662033458642135e-06
+  },
+  {
+    "case": 105,
+    "method": "es",
+    "cpu_gpu_field_rmse": 0.0004332560057165321,
+    "cpu_gpu_rmse_delta": 1.393101621294246e-05
+  },
+  {
+    "case": 105,
+    "method": "pinn",
+    "cpu_gpu_field_rmse": 0.0004043032223829302,
+    "cpu_gpu_rmse_delta": 7.507308339538277e-06
+  },
+  {
+    "case": 105,
+    "method": "es_mda",
+    "cpu_gpu_field_rmse": 0.00044155168162254854,
+    "cpu_gpu_rmse_delta": 1.522892513872165e-06
+  },
+  {
+    "case": 105,
+    "method": "randomized_map",
+    "cpu_gpu_field_rmse": 0.00046962556979562387,
+    "cpu_gpu_rmse_delta": 2.2499901722872195e-06
+  },
+  {
+    "case": 105,
+    "method": "vidgp",
+    "cpu_gpu_field_rmse": 0.00044155547668583446,
+    "cpu_gpu_rmse_delta": 1.1687622559430899e-05
+  },
+  {
+    "case": 105,
+    "method": "kldnn",
+    "cpu_gpu_field_rmse": 0.0004577272534895243,
+    "cpu_gpu_rmse_delta": 1.535280945696993e-05
+  },
+  {
+    "case": 105,
+    "method": "picd",
+    "cpu_gpu_field_rmse": 0.00043623289645819527,
+    "cpu_gpu_rmse_delta": 9.039090525297944e-06
+  },
+  {
+    "case": 105,
+    "method": "joint_svi",
+    "cpu_gpu_field_rmse": 0.0004736125267584264,
+    "cpu_gpu_rmse_delta": 5.548189401571868e-06
+  },
+  {
+    "case": 160,
+    "method": "idw",
+    "cpu_gpu_field_rmse": 0.00043169691085977847,
+    "cpu_gpu_rmse_delta": 4.1533508305879874e-05
+  },
+  {
+    "case": 160,
+    "method": "gp",
+    "cpu_gpu_field_rmse": 0.0005065928695255747,
+    "cpu_gpu_rmse_delta": 1.4752125195416355e-05
+  },
+  {
+    "case": 160,
+    "method": "es",
+    "cpu_gpu_field_rmse": 0.0004415111129869604,
+    "cpu_gpu_rmse_delta": 5.669662883761584e-05
+  },
+  {
+    "case": 160,
+    "method": "pinn",
+    "cpu_gpu_field_rmse": 0.00043887809110160816,
+    "cpu_gpu_rmse_delta": 5.3859623439123094e-05
+  },
+  {
+    "case": 160,
+    "method": "es_mda",
+    "cpu_gpu_field_rmse": 0.0004823658049889342,
+    "cpu_gpu_rmse_delta": 5.6892460548851886e-05
+  },
+  {
+    "case": 160,
+    "method": "randomized_map",
+    "cpu_gpu_field_rmse": 0.00046567671180118813,
+    "cpu_gpu_rmse_delta": 4.801033026891055e-05
+  },
+  {
+    "case": 160,
+    "method": "vidgp",
+    "cpu_gpu_field_rmse": 0.00044344043798358226,
+    "cpu_gpu_rmse_delta": 2.9073169196092152e-05
+  },
+  {
+    "case": 160,
+    "method": "kldnn",
+    "cpu_gpu_field_rmse": 0.0004502109952518562,
+    "cpu_gpu_rmse_delta": 5.012727879805112e-05
+  },
+  {
+    "case": 160,
+    "method": "picd",
+    "cpu_gpu_field_rmse": 0.00045136913507934844,
+    "cpu_gpu_rmse_delta": 4.672102779890164e-05
+  },
+  {
+    "case": 160,
+    "method": "joint_svi",
+    "cpu_gpu_field_rmse": 0.0004543187385090787,
+    "cpu_gpu_rmse_delta": 6.918717733855884e-05
+  }
+]

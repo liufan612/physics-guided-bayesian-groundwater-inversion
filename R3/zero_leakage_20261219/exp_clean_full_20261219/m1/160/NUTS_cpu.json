@@ -1,0 +1,8 @@
+{
+  "draws": 5000,
+  "forward_s": 70.65388699999312,
+  "summary_s": 85.34973969998828,
+  "summary_with_cdf_s": 85.86165909998817,
+  "forward_device": "cpu",
+  "batch_size": 4
+}

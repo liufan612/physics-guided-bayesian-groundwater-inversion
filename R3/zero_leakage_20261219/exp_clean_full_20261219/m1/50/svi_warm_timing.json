@@ -1,0 +1,50 @@
+{
+  "case": 50,
+  "iterations": 500,
+  "learning_rate": 0.035,
+  "seed": 20260725,
+  "algorithm": "SVI with AutoDiagonalNormal",
+  "guide": "diagonal Gaussian",
+  "posterior_latent_samples": 5000,
+  "optimizer": "Pyro Adam",
+  "pi_unet_inference_evaluations": 501,
+  "device": "NVIDIA GeForce RTX 5060",
+  "pid": 43052,
+  "warmup_iterations": 30,
+  "excluded_warmup_s": 2.4735899999941466,
+  "raw_svi_wall_seconds": 14.707196699993801,
+  "warm_svi_wall_seconds": 6.691558500009705,
+  "inference_wall_seconds": 6.691558500009705,
+  "raw_case_speedup": 65.41527155208436,
+  "warm_case_speedup": 143.7744683691577,
+  "cases": [
+    50,
+    105,
+    160
+  ],
+  "nuts_s": [
+    962.0752659000136,
+    1015.4017600999796,
+    1209.4775602000009
+  ],
+  "svi_s_raw": [
+    14.707196699993801,
+    5.194564999997965,
+    7.573998499996378
+  ],
+  "svi_s_adjusted": [
+    6.691558500009705,
+    5.194564999997965,
+    7.573998499996378
+  ],
+  "total_nuts_s": 3186.954586199994,
+  "total_raw_svi_s": 27.475760199988144,
+  "total_adjusted_svi_s": 19.46012200000405,
+  "pooled_raw_speedup": 115.99149806968286,
+  "pooled_warm_speedup": 163.76847926232585,
+  "raw_elbo": -894.9744892120361,
+  "repeat_elbo": -894.9965963363647,
+  "max_abs_param_delta": 0.00016158819198608398,
+  "time_definition": "Original bm.run_svi inference_wall_seconds: 500 fresh SVI steps. Excludes sampling, I/O, replay and MF6. Only Case 50 replaced for adjusted pool.",
+  "fitted_samples_used_for_replay": false
+}

@@ -4,13 +4,22 @@ Synthetic data, model checkpoints, and executable code accompanying “Beyond Hy
 
 The workflow generates heterogeneous conductivity fields, solves the groundwater flow equation with MODFLOW 6, trains a differentiable physics-guided U-Net, and estimates latent conductivity coefficients with stochastic variational inference. A shared-posterior NUTS benchmark supports comparison of posterior means, spread, and coefficient dependence.
 
-## R3 synthetic experiments and data
+## WR118289R3 · Final zero-leakage synthetic release
 
-[Version 1.1.0](https://github.com/liufan612/physics-guided-bayesian-groundwater-inversion/releases/tag/v1.1.0) adds [scripts, results, figure source data and verification instructions](R3/README.md). Run `python -B R3/verify.py` with NumPy to check the archived results on CPU. Three optional release assets contain the synthetic posterior files for 1,122 fits.
+Start with the [final results](R3/zero_leakage_20261219/exp_clean_full_20261219/summary.md) and the [R3 data guide](R3/README.md) for [v1.1.0](https://github.com/liufan612/physics-guided-bayesian-groundwater-inversion/releases/tag/v1.1.0). Real-site industrial-park data remain restricted and are excluded from this repository.
 
-The main forward checkpoint was selected at epoch 96, before physics penalties began at epoch 120. The separate cosine-ramp experiment selected epoch 178. Both the original forward and sparse inverse checkpoints used the 15 evaluation cases for selection. These results describe a shared synthetic benchmark.
+The [frozen split and selection record](R3/zero_leakage_20261219/exp_diag_clean_20261219/frozen.json) separates 120 fitting cases, 30 internal validation cases and 15 held-out test cases. The physics-guided U-Net was selected at **epoch 144** and the learned prior at **epoch 13**. Both networks were refit on the 150 development cases for the selected durations. The 15 test cases were excluded from selection, normalization and refitting. Internal validation gave **σ_disc = 0.5622 m** for the surrogate discrepancy analysis.
 
-The original [v1.0.1 release](https://github.com/liufan612/physics-guided-bayesian-groundwater-inversion/releases/tag/v1.0.1) remains available. The single-case example below uses that baseline protocol.
+| Question | Final synthetic result |
+| --- | --- |
+| How much faster was SVI? | [Warm-start online timing](R3/zero_leakage_20261219/exp_clean_full_20261219/m1/50/svi_warm_timing.json) gave a pooled **163.8×** SVI speedup over NUTS across three representative cases. |
+| What changed with head density? | [Across 15 cases and three seeds](R3/zero_leakage_20261219/exp_clean_full_20261219/tables/Fig4_3seed.csv), adding 300 heads to 231 direct ln K observations reduced surrogate head RMSE by **6.43%**, ln K RMSE by **0.73%** and MODFLOW 6 head RMSE by **2.59%**. At 900 heads, MODFLOW 6 head RMSE increased by **+11.56%** relative to zero heads. |
+| How much error lies outside the prior subspace? | The [64-mode projection floor](R3/README.md#projection-floor) accounted for **69.0%** of pooled squared ln K error with inverse distance weighting (IDW) and **78.8%** with a constant prior. |
+| Where are the modern benchmarks? | [Table S6](R3/zero_leakage_20261219/exp_clean_full_20261219/tables/TableS6_15cases.csv) compares SVI, ES-MDA, randomized MAP, VI-DGP, KL-DNN and PICD across all **15 held-out cases**. |
+
+## Earlier experiments and examples
+
+The paths and commands below preserve the [v1.0.1 baseline](https://github.com/liufan612/physics-guided-bayesian-groundwater-inversion/releases/tag/v1.0.1) and earlier R3 work. Their original forward and prior checkpoints used the 15 evaluation cases for selection. The earlier main forward checkpoint was selected at epoch 96, and a separate cosine-ramp control used epoch 178. The optional ZIP assets and `python -B R3/verify.py` cover those earlier experiments. Use the [final checkpoint and result files](R3/README.md#final-files) for WR118289R3.
 
 ## Installation
 

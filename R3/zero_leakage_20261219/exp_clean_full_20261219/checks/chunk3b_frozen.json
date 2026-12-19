@@ -1,0 +1,11 @@
+{
+  "checked": 270,
+  "hds_binary_equal": 270,
+  "max_abs_metric_delta": 0.0,
+  "grid_unique": 10,
+  "anchor_base_rows": 135,
+  "fit_ids": 150,
+  "held_out": 15,
+  "overlap": 0,
+  "draw_indices_verified": 64
+}

@@ -1,0 +1,6 @@
+{
+  "all_cuda": true,
+  "n": 30,
+  "check_count": 30,
+  "max_device_rmse_delta": 6.918717733855884e-05
+}
