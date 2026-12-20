@@ -1,0 +1,92 @@
+{
+  "timestamp": "2026-12-19T23:45:30+08:00",
+  "protocol": "120/30 internal validation -> 150 training refit -> 512 SVI draws -> 64 paired MODFLOW 6 draws per case/method",
+  "total_mf6_draw_evals": 576,
+  "total_mf6_all_evals": 585,
+  "epochs": {
+    "data": 104,
+    "soft": 144,
+    "hard": 187
+  },
+  "max_lnK_rmse_spread_across_variants": 0.01695685287811788,
+  "by_case": {
+    "50": {
+      "data": {
+        "discrepancy_m": 0.6137,
+        "lnK_rmse": 0.9115,
+        "head_cov_pct": 11.07,
+        "mf6_mean_rmse_m": 0.3024,
+        "mf6_cov_pct": 27.93,
+        "chd_max_abs_m": 1.198664
+      },
+      "soft": {
+        "discrepancy_m": 0.6911,
+        "lnK_rmse": 0.9094,
+        "head_cov_pct": 3.86,
+        "mf6_mean_rmse_m": 0.2603,
+        "mf6_cov_pct": 36.36,
+        "chd_max_abs_m": 1.578774
+      },
+      "hard": {
+        "discrepancy_m": 0.7423,
+        "lnK_rmse": 0.9139,
+        "head_cov_pct": 7.48,
+        "mf6_mean_rmse_m": 0.2658,
+        "mf6_cov_pct": 37.17,
+        "chd_max_abs_m": 7.7e-05
+      }
+    },
+    "105": {
+      "data": {
+        "discrepancy_m": 0.6823,
+        "lnK_rmse": 1.1226,
+        "head_cov_pct": 8.25,
+        "mf6_mean_rmse_m": 0.3725,
+        "mf6_cov_pct": 17.36,
+        "chd_max_abs_m": 0.505491
+      },
+      "soft": {
+        "discrepancy_m": 0.578,
+        "lnK_rmse": 1.1056,
+        "head_cov_pct": 6.58,
+        "mf6_mean_rmse_m": 0.3541,
+        "mf6_cov_pct": 22.68,
+        "chd_max_abs_m": 0.952621
+      },
+      "hard": {
+        "discrepancy_m": 0.5781,
+        "lnK_rmse": 1.1138,
+        "head_cov_pct": 6.8,
+        "mf6_mean_rmse_m": 0.3489,
+        "mf6_cov_pct": 20.16,
+        "chd_max_abs_m": 7.3e-05
+      }
+    },
+    "160": {
+      "data": {
+        "discrepancy_m": 0.3018,
+        "lnK_rmse": 0.7279,
+        "head_cov_pct": 14.42,
+        "mf6_mean_rmse_m": 0.2126,
+        "mf6_cov_pct": 45.29,
+        "chd_max_abs_m": 0.643472
+      },
+      "soft": {
+        "discrepancy_m": 0.3198,
+        "lnK_rmse": 0.7343,
+        "head_cov_pct": 13.11,
+        "mf6_mean_rmse_m": 0.2111,
+        "mf6_cov_pct": 44.64,
+        "chd_max_abs_m": 1.047572
+      },
+      "hard": {
+        "discrepancy_m": 0.2944,
+        "lnK_rmse": 0.7298,
+        "head_cov_pct": 17.51,
+        "mf6_mean_rmse_m": 0.2093,
+        "mf6_cov_pct": 46.88,
+        "chd_max_abs_m": 7.5e-05
+      }
+    }
+  }
+}

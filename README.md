@@ -6,7 +6,7 @@ The workflow generates heterogeneous conductivity fields, solves the groundwater
 
 ## WR118289R3 · Final zero-leakage synthetic release
 
-Start with the [final results](R3/zero_leakage_20261219/exp_clean_full_20261219/summary.md) and the [R3 data guide](R3/README.md) for [v1.1.0](https://github.com/liufan612/physics-guided-bayesian-groundwater-inversion/releases/tag/v1.1.0). Real-site industrial-park data remain restricted and are excluded from this repository.
+Start with the [final results](R3/zero_leakage_20261219/exp_clean_full_20261219/summary.md) and the [R3 data guide](R3/README.md) for [v1.1.0](https://github.com/liufan612/physics-guided-bayesian-groundwater-inversion/releases/tag/v1.1.0).
 
 The [frozen split and selection record](R3/zero_leakage_20261219/exp_diag_clean_20261219/frozen.json) separates 120 fitting cases, 30 internal validation cases and 15 held-out test cases. The physics-guided U-Net was selected at **epoch 144** and the learned prior at **epoch 13**. Both networks were refit on the 150 development cases for the selected durations. The 15 test cases were excluded from selection, normalization and refitting. Internal validation gave **σ_disc = 0.5622 m** for the surrogate discrepancy analysis.
 
@@ -15,7 +15,24 @@ The [frozen split and selection record](R3/zero_leakage_20261219/exp_diag_clean_
 | How much faster was SVI? | [Warm-start online timing](R3/zero_leakage_20261219/exp_clean_full_20261219/m1/50/svi_warm_timing.json) gave a pooled **163.8×** SVI speedup over NUTS across three representative cases. |
 | What changed with head density? | [Across 15 cases and three seeds](R3/zero_leakage_20261219/exp_clean_full_20261219/tables/Fig4_3seed.csv), adding 300 heads to 231 direct ln K observations reduced surrogate head RMSE by **6.43%**, ln K RMSE by **0.73%** and MODFLOW 6 head RMSE by **2.59%**. At 900 heads, MODFLOW 6 head RMSE increased by **+11.56%** relative to zero heads. |
 | How much error lies outside the prior subspace? | The [64-mode projection floor](R3/README.md#projection-floor) accounted for **69.0%** of pooled squared ln K error with inverse distance weighting (IDW) and **78.8%** with a constant prior. |
-| Where are the modern benchmarks? | [Table S6](R3/zero_leakage_20261219/exp_clean_full_20261219/tables/TableS6_15cases.csv) compares SVI, ES-MDA, randomized MAP, VI-DGP, KL-DNN and PICD across all **15 held-out cases**. |
+| How much did the PDE penalty reduce the residual? | Relative to the data-only U-Net, the PDE-only U-Net reduced the mean squared flow-balance residual by **87–168×** across scenarios and **149×** pooled. The epoch-144 model gave **115×** pooled. |
+
+### Where to find the manuscript results
+
+The links below use the final WR118289R3 numbering. The experiment files retain their original names.
+
+| Manuscript or supporting information (SI) | Synthetic evidence |
+| --- | --- |
+| Table 1 (Section 2.8) | The experimental configuration matrix covers the [frozen split](R3/zero_leakage_20261219/exp_diag_clean_20261219/frozen.json), observation layouts, priors and surrogate choices. See the [experiment guide](R3/README.md#final-files). |
+| Table 2 (Section 3.3) and Fig. 5 | [Shared-target SVI vs. NUTS](R3/zero_leakage_20261219/exp_clean_full_20261219/tables/Table1.csv) with 5,000 matched draws per method. Fig. 5 shows the Case 160 reconstruction and latent marginals. |
+| Table 3 (Section 3.3) | [Modern inversion methods on 15 held-out cases](R3/zero_leakage_20261219/exp_clean_full_20261219/tables/TableS6_15cases.csv). The constant-prior run at ρ = 1 is an additional sensitivity check. |
+| Table S6 and Fig. 6 | [Nine methods on Cases 50, 105 and 160](R3/zero_leakage_20261219/exp_clean_full_20261219/tables/Table2_complete_by_case.csv), excluding the extra randomized MAP rows. Fig. 6 compares the modern methods spatially. |
+| Fig. 7 | [Controlled forward-surrogate ablation](R3/zero_leakage_20261219/exp_clean_ablations_20261219/forward_ablation_summary.json) on all 15 cases. |
+| Fig. 8 and Fig. S19 | [Spread–error diagnostics](R3/zero_leakage_20261219/exp_clean_full_20261219/tables/Fig5_spread_5000.csv) for diagonal SVI and NUTS, respectively. Each figure has a 3×3 layout (a–i). |
+| Fig. S7 | [Diagonal vs. full-rank Gaussian guides](R3/zero_leakage_20261219/exp_clean_full_20261219/tables/FigS8_guides.csv) across 72 fits. |
+| Figs. S8 and S14 | [Controlled hard-BC ablation](R3/zero_leakage_20261219/exp_clean_ablations_20261219/hardbc_clean_3case.csv) across 576 paired MODFLOW 6 draw evaluations. Hard BC, soft BC and data-only models used epochs 187, 144 and 104, respectively. |
+
+**Restricted material.** Table 4 (Section 3.6) compares industrial-park field hindcasts. Table S7 describes the complete industrial-park workflow and monitoring controls. This release excludes all site data, identifiers and associated files.
 
 ## Earlier experiments and examples
 
@@ -53,6 +70,8 @@ The dataset contains 165 fields on a 150 × 150 grid, covering smooth, mixed-sca
 | `WR_rebuild/outputs/svi_sparse_head_highcontrast_k231_h300_aligned/` | Reconstruction metrics and field arrays for the three illustrated cases |
 | `WR_rebuild/results/svi_mcmc_benchmark/` | SVI and NUTS latent samples, four individual NUTS chains, observation and basis arrays, posterior field summaries, timing, and diagnostics |
 | `configs/synthetic_forward.json` | Synthetic simulation and forward-training settings |
+
+The NPZ archive uses lossless ZIP compression (including LZMA for `head` and `logk`) to stay below 50 MB. All six embedded NumPy files are byte-identical to the original data. Use Python with the standard `lzma` module.
 
 The NPZ dataset stores `x` with shape `(165, 6, 150, 150)`, `head` and `logk` with shape `(165, 150, 150)`, and one-dimensional `scenario`, `split`, and `case_id` arrays. The six input channels contain ln K, the source/sink field, left boundary head, right boundary head, left boundary mask, and right boundary mask. Hydraulic conductivity uses m/day, head uses m, and `logk` is its natural logarithm. `split="eval"` identifies the model-selection/evaluation cases used during checkpoint selection.
 

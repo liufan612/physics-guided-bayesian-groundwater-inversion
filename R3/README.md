@@ -1,10 +1,10 @@
 # WR118289R3 synthetic groundwater inversion
 
-The [v1.1.0 release](https://github.com/liufan612/physics-guided-bayesian-groundwater-inversion/releases/tag/v1.1.0) contains the final zero-leakage synthetic results under `zero_leakage_20261219/`. Open the [results by table and figure](zero_leakage_20261219/exp_clean_full_20261219/summary.md) or the [machine-readable summary](zero_leakage_20261219/exp_clean_full_20261219/summary.json). Real-site industrial-park data remain restricted and are excluded from this repository.
+The [v1.1.0 release](https://github.com/liufan612/physics-guided-bayesian-groundwater-inversion/releases/tag/v1.1.0) contains the final zero-leakage synthetic results under `zero_leakage_20261219/`. Open the [results by table and figure](zero_leakage_20261219/exp_clean_full_20261219/summary.md) or the [machine-readable summary](zero_leakage_20261219/exp_clean_full_20261219/summary.json).
 
 ## Final files
 
-The two original experiment directory names are preserved so that links between their results resolve. All paths below are relative to `R3/`.
+Table 1 (Section 2.8) gives the experimental configuration matrix. The synthetic experiments use the frozen split below. All paths are relative to `R3/`. The links use final manuscript and SI numbers even when the archived filenames differ.
 
 | Evidence | Where to look |
 | --- | --- |
@@ -12,10 +12,37 @@ The two original experiment directory names are preserved so that links between 
 | Selected on 120 fitting and 30 validation cases | [forward120.pt](zero_leakage_20261219/exp_diag_clean_20261219/forward120.pt) and [prior120.pt](zero_leakage_20261219/exp_diag_clean_20261219/prior120.pt) |
 | Final refit on all 150 development cases | [forward150.pt](zero_leakage_20261219/exp_diag_clean_20261219/forward150.pt), [prior150.pt](zero_leakage_20261219/exp_diag_clean_20261219/prior150.pt), [prior predictions](zero_leakage_20261219/exp_diag_clean_20261219/prior_predictions150.npz) and [held-out scores](zero_leakage_20261219/exp_diag_clean_20261219/heldout.csv) |
 | Synthetic inversions | [Per-fit results](zero_leakage_20261219/exp_diag_clean_20261219/synthetic_all_fits.csv), [means](zero_leakage_20261219/exp_diag_clean_20261219/synthetic_means.csv) and [summary](zero_leakage_20261219/exp_diag_clean_20261219/synthetic.json) |
-| SVI–NUTS, guides and physical checks | [Table 1](zero_leakage_20261219/exp_clean_full_20261219/tables/Table1.csv), [chain diagnostics](zero_leakage_20261219/exp_clean_full_20261219/tables/Table1_diagnostics.csv), [Fig. S8](zero_leakage_20261219/exp_clean_full_20261219/tables/FigS8_guides.csv), [Table S9](zero_leakage_20261219/exp_clean_full_20261219/tables/TableS9_mf6_64draws.csv) and [archived checks](zero_leakage_20261219/exp_clean_full_20261219/checks/verification.json) |
-| Method comparisons | [Table 2](zero_leakage_20261219/exp_clean_full_20261219/tables/Table2_complete.csv) covers three representative cases. The 15-case modern benchmarks in [Table S6](zero_leakage_20261219/exp_clean_full_20261219/tables/TableS6_15cases.csv) and [per-case rows](zero_leakage_20261219/exp_clean_full_20261219/tables/TableS6_by_case.csv) include SVI with IDW and constant priors, ES-MDA, randomized MAP, VI-DGP, KL-DNN and PICD. |
+| Table 2 (Section 3.3) and Fig. 5 | [Shared-target SVI vs. NUTS](zero_leakage_20261219/exp_clean_full_20261219/tables/Table1.csv) and [chain diagnostics](zero_leakage_20261219/exp_clean_full_20261219/tables/Table1_diagnostics.csv). Fig. 5 shows the Case 160 reconstruction and latent marginals. The [Case 160 records](zero_leakage_20261219/exp_clean_full_20261219/m1/160/) contain fit diagnostics. |
+| Table 3 (Section 3.3) and Fig. S16 | [15-case held-out benchmark](zero_leakage_20261219/exp_clean_full_20261219/tables/TableS6_15cases.csv) and [per-case results](zero_leakage_20261219/exp_clean_full_20261219/tables/TableS6_by_case.csv). Omit `constant_1.00` to recover the seven reported rows (105 case rows). |
+| Table S6, Fig. 6 and Fig. S18 | [Three-case method means](zero_leakage_20261219/exp_clean_full_20261219/tables/Table2_complete.csv) and [case rows](zero_leakage_20261219/exp_clean_full_20261219/tables/Table2_complete_by_case.csv). Omit `randomized_map` to recover the nine methods for Cases 50, 105 and 160 (27 case rows). Fig. 6 shows the modern methods and Fig. S18 the classical baselines. |
+| Fig. 7 | [Controlled forward-surrogate ablation by scenario](zero_leakage_20261219/exp_clean_ablations_20261219/forward_ablation_scenario.csv), [per-case scores](zero_leakage_20261219/exp_clean_ablations_20261219/forward_ablation_cases.csv) and [pooled residuals](zero_leakage_20261219/exp_clean_ablations_20261219/forward_ablation_summary.json). |
+| Fig. 8 and Fig. S19 | [Cell-wise spread–error statistics](zero_leakage_20261219/exp_clean_full_20261219/tables/Fig5_spread_5000.csv). Select `variable=lnK` and `method=SVI` for Fig. 8 or `method=NUTS` for Fig. S19. Both use a 3×3 layout (a–i). |
+| Fig. S7 | [Diagonal vs. full-rank Gaussian guides](zero_leakage_20261219/exp_clean_full_20261219/tables/FigS8_guides.csv), with [all 72 fits](zero_leakage_20261219/exp_clean_full_20261219/tables/FigS8_all.csv). |
+| Figs. S8 and S14 | [Controlled hard-BC results](zero_leakage_20261219/exp_clean_ablations_20261219/hardbc_clean_3case.csv) and [576-draw summary](zero_leakage_20261219/exp_clean_ablations_20261219/hardbc_clean_summary.json). Fig. S8 uses Case 160. Fig. S14 covers all three cases. |
+| Table S9, part A and Fig. S17a–b | [Synthetic discrepancy control](zero_leakage_20261219/exp_clean_full_20261219/tables/TableS9_mf6_64draws.csv) and [archived checks](zero_leakage_20261219/exp_clean_full_20261219/checks/verification.json). |
+
+**Restricted material.** Table 4 (Section 3.6) compares industrial-park field hindcasts. Table S7 documents the complete industrial-park workflow and monitoring controls. All site data, identifiers and associated files are excluded.
 
 The suffixes 120 and 150 indicate fitting sample counts. The physics-guided forward U-Net reached its full physics penalty before selection at **epoch 144**. The learned prior was selected at **epoch 13**. The final models used those fixed training durations. Cases 50–54, 105–109 and 160–164 were held out of fitting, normalization, validation and refitting. The internal-validation discrepancy **σ_disc = 0.5622 m** combines with 0.30 m head noise in quadrature to give 0.6372 m for the discrepancy control (`eff`). The main density results use the original 0.30 m likelihood (`base`).
+
+## Controlled ablations
+
+The [training histories](zero_leakage_20261219/exp_clean_ablations_20261219/history/) and [checkpoints](zero_leakage_20261219/exp_clean_ablations_20261219/checkpoints/) pair each selection on 120 fitting and 30 validation cases (`_120`) with its fixed-duration refit on 150 cases (`_150`). The [main soft-BC model](zero_leakage_20261219/exp_diag_clean_20261219/forward150.pt) is shared with the inversion experiments.
+
+| Surrogate | Selected epoch | Comparison |
+| --- | ---: | --- |
+| CNN | 130 | Fig. 7 |
+| Encoder–Decoder | 76 | Fig. 7 |
+| Data-only U-Net | 104 | Fig. 7 and Figs. S8 and S14 |
+| PDE-only U-Net | 128 | Fig. 7 |
+| Main U-Net with soft BC | 144 | Fig. 7 reference and Figs. S8 and S14 |
+| U-Net with hard BC | 187 | Figs. S8 and S14 |
+
+For Fig. 7, divide the mean squared finite-volume residual of the data-only U-Net by the corresponding mean for each physics-guided model. The PDE-only U-Net reduced this residual by **87–168×** across scenarios and **149×** pooled across 15 cases. The epoch-144 model gave **115×** pooled. The CSV label `PI-U-Net` identifies the PDE-only model in this comparison.
+
+For Figs. S8 and S14, each case and variant contributed 64 paired MODFLOW 6 evaluations from 512 SVI draws. The 3 cases × 3 variants × 64 draws give **576** evaluations. Nine additional runs at the posterior mean of ln K bring the total to 585. Each row of the CSV summarizes one case and variant. The large draw arrays and solver workspaces are omitted.
+
+The [ablation driver](zero_leakage_20261219/exp_clean_ablations_20261219/run_clean_ablations.py) reuses the released weights and writes evaluation outputs under `runs/exp_clean_ablations_20261219/` at the repository root. It retains the reference RTX 5060 check and requires the Python dependencies and MODFLOW 6. Set `MF6_EXE` to its absolute path or put `mf6` on `PATH`.
 
 ## Online timing and head density
 
@@ -88,12 +115,12 @@ The verifier reads the ZIPs in place. To inspect individual files, optionally un
 
 | Experiment | Data and interpretation |
 | --- | --- |
-| Fig. 4, Fig. S13 and density controls | [exp_ac/block_a1_groups.csv](exp_ac/block_a1_groups.csv) reports the three-seed estimates. [block_a2_groups.csv](exp_ac/block_a2_groups.csv) covers the constant prior and [block_a3_groups.csv](exp_ac/block_a3_groups.csv) covers sensitivity. The historical [nine-density curve](exp_ac/legacy/common_prior_head_ablation.csv) used 40 posterior draws. |
-| Fig. 6 | [Forward results by scenario](exp_ac/legacy/forward_surrogate_4method_scenario_summary.csv) use the combined selection criterion. The separate flow-regularized model is UNet_PDE with zero boundary-loss weight. Residual ratios relative to the data-only U-Net round to 89, 48 and 56 in smooth, mixed and channelized fields. |
-| Table 1, Fig. 7 and Figs. S12, S14–S15 | [exp_b](exp_b/README.md) includes the three-case SVI–NUTS comparison, 1,920 paired forward checks, timings and offline cost assumptions. The pooled online speed ratio is 137.9. |
-| Table 2, Table S6, Figs. 8, S16 and S18 | [benchmarks](benchmarks/README.md) holds the earlier method comparisons, posterior summaries and grids. Use [comparison_means.csv](benchmarks/results/comparison_means.csv) for the method means. The earlier U-Net randomized MAP results in exp_ac use a different surrogate from PCA–MLP KL-DNN. |
-| Table S8 | [exp_nk/nk_sensitivity_table.csv](exp_nk/nk_sensitivity_table.csv) uses nested prefixes of the same 231 ln K locations. [nk_observations.csv](exp_nk/nk_observations.csv) includes the synthetic observation order and zero-based indices. |
-| Table S9 Part A and Fig. S17a–b | [verification](verification/README.md) separates training schedules, likelihood changes and post-hoc interval widening. |
+| Earlier head-density and sensitivity controls | [exp_ac/block_a1_groups.csv](exp_ac/block_a1_groups.csv) reports the three-seed estimates. [block_a2_groups.csv](exp_ac/block_a2_groups.csv) covers the constant prior and [block_a3_groups.csv](exp_ac/block_a3_groups.csv) covers sensitivity. The historical [nine-density curve](exp_ac/legacy/common_prior_head_ablation.csv) used 40 posterior draws. |
+| Earlier forward surrogates | [Forward results by scenario](exp_ac/legacy/forward_surrogate_4method_scenario_summary.csv) use the combined selection criterion. The separate flow-regularized model is UNet_PDE with zero boundary-loss weight. Residual ratios relative to the data-only U-Net round to 89, 48 and 56 in smooth, mixed and channelized fields. |
+| Earlier SVI–NUTS and forward checks | [exp_b](exp_b/README.md) includes the three-case SVI–NUTS comparison, 1,920 paired forward checks, timings and offline cost assumptions. The pooled online speed ratio is 137.9. |
+| Earlier inversion benchmarks | [benchmarks](benchmarks/README.md) holds the earlier method comparisons, posterior summaries and grids. Use [comparison_means.csv](benchmarks/results/comparison_means.csv) for the method means. The earlier U-Net randomized MAP results in exp_ac use a different surrogate from PCA–MLP KL-DNN. |
+| Earlier direct-observation sensitivity | [exp_nk/nk_sensitivity_table.csv](exp_nk/nk_sensitivity_table.csv) uses nested prefixes of the same 231 ln K locations. [nk_observations.csv](exp_nk/nk_observations.csv) includes the synthetic observation order and zero-based indices. |
+| Earlier discrepancy controls | [verification](verification/README.md) separates training schedules, likelihood changes and post-hoc interval widening. |
 | Supplementary combined controls | [C1 and C3](verification_controls/C1_C3.md) and [C2](verification_controls/C2.md) use epoch 178 with discrepancy SD 0.48 m. This learned-prior three-case run has a pooled online speed ratio of 156.3. |
 | Additional diagnostics | [diagnostics](diagnostics/README.md) compares surrogate and simulator errors at the same observation densities and examines the prior subspace. These additional analyses have their own estimands. |
 

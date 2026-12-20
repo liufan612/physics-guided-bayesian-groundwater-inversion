@@ -1,19 +1,33 @@
-# WR118289R3 · 2026-12-19 · Chunks 1–3B
+# WR118289R3 · Synthetic results by manuscript table and figure
 
-## [Frozen inputs · 22,500 cells · h (m)](../exp_diag_clean_20261219/frozen.json)
+The headings follow the final manuscript and supporting information (SI). Source filenames and machine-readable keys preserve the original experiment labels. The links lead to numerical results and diagnostics. Full posterior grids and marginal samples are omitted.
+
+**Restricted material.** Table 4 (Section 3.6) compares industrial-park field hindcasts. Table S7 describes the complete industrial-park workflow and monitoring controls. This archive excludes all site data, identifiers and associated files.
+
+## Table 1 · Experimental configuration matrix (Section 2.8)
+
+| Synthetic experiment | Prior and forward model | Scope |
+| --- | --- | --- |
+| Shared-target posterior comparison | Learned prior, 64 modes, epoch-144 U-Net | Cases 50, 105 and 160 |
+| Observation density and discrepancy | IDW or constant prior, epoch-144 U-Net and MODFLOW 6 | 15 held-out cases |
+| Inversion methods | Common layout for Table 3 and representative layout for Table S6 | 15 and 3 cases, respectively |
+| Forward and boundary controls | Fixed ln K for forward tests, learned prior for boundary tests | 15 forward cases and 3 boundary cases |
+| Variational guides | IDW or learned prior, epoch-144 U-Net | 3 cases, 3 seeds, 72 fits |
+
+### [Frozen inputs · 22,500 cells · h (m)](../exp_diag_clean_20261219/frozen.json)
 
 | Parameter | Value | Parameter | Value |
 | --- | ---: | ---: | ---: |
 | Fit / validation / refit / test | 120 / 30 / 150 / 15 | Test overlap | 0 |
 | Forward / prior epochs | 144 / 13 | σh / σlnK | 0.30 / 0.20 |
 | σdisc / σeff (m) | 0.5621683 / 0.6372073 | ρ / ℓc / rank | 0.18 / 12 / 64 |
-| Common / Table 2 layout seeds | 20260926 / 20261544 | Paired seeds | 20260927–20260929 |
+| Common / representative layout seeds | 20260926 / 20261544 | Paired seeds | 20260927–20260929 |
 | SVI updates / draws | 500 / 200 | Skill | 1 − Σᵢ RMSEᵢ,ₙ² / Σᵢ RMSEᵢ,₀² |
 | G95 / ET95 | μ ± 1.96 SD / P2.5–P97.5 | Reduction (%) | 100 × (1 − Σᵢ RMSEᵢ,₃₀₀ / Σᵢ RMSEᵢ,₀) |
-| Fig. S13 · (σlnK, σh) | α × (0.20, 0.30) | S9 · mean h / mean ln K | 64 / 200 draws |
+| Fig. S13 · (σlnK, σh) | α × (0.20, 0.30) | Table S9, part A · mean h / mean ln K | 64 / 200 draws |
 | MF6 input | exp(mean ln K) | ± SD | 3 seeds, ddof = 1 |
 
-## [Table 1 · 5,000 draws per fit](tables/Table1.csv)
+## [Table 2 · Shared-target SVI vs. NUTS (Section 3.3) · 5,000 draws per fit](tables/Table1.csv)
 
 | Case | Method | ln K RMSE | R² | SD | ET95 % | G95 % | h RMSE | h R² | h SD | h ET95 % | MF6 RMSE |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -24,7 +38,13 @@
 | 160 | SVI | 0.73538 | 0.57002 | 0.08385 | 27.49 | 27.52 | 0.35983 | 0.98125 | 0.03416 | 13.34 | 0.20750 |
 | 160 | NUTS | 0.73451 | 0.57103 | 0.08727 | 27.08 | 27.14 | 0.36056 | 0.98118 | 0.03398 | 13.38 | 0.20792 |
 
-## [NUTS · 4 × (1,000 + 2,000) per case](tables/Table1_diagnostics.csv)
+### Fig. 5 · Case 160 reconstruction and marginals
+
+The two Case 160 rows above summarize the channelized reconstruction. Panels a–e show the reference, posterior means and standard deviations. Panel f compares latent marginals. See the [Case 160 fit records](m1/160/) and [coefficient diagnostics](m1/160/figure_source_data/mcmc_diagnostics.csv).
+
+### [NUTS · 4 × (1,000 + 2,000) per case](tables/Table1_diagnostics.csv)
+
+Table 2 uses the warmed Case 50 SVI time (6.69 s). The diagnostics below retain the initial time. The next table gives both pooled comparisons.
 
 | Case | Max R̂ | Min ESS | Divergences | Max abs. r | SVI s | NUTS s | Speedup |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -32,14 +52,18 @@
 | 105 | 1.00052 | 6802.81641 | 0 | 0.74841 | 5.19456 | 1015.40176 | 195.47388 |
 | 160 | 1.00034 | 6497.91162 | 0 | 0.69045 | 7.57400 | 1209.47756 | 159.68812 |
 
-## [Online timing · 3 cases](m1/50/svi_warm_timing.json)
+### [Online timing · 3 cases](m1/50/svi_warm_timing.json)
 
 | SVI | SVI s | NUTS s | Speedup |
 | --- | ---: | ---: | ---: |
 | Original | 27.47576 | 3186.95459 | 115.99150 |
 | 50 warmed | 19.46012 | 3186.95459 | 163.76848 |
 
-## [Fig. 5 · 3-case means](tables/Fig5_spread_5000_means.csv)
+## Fig. 8 · SVI spread–error and Fig. S19 · NUTS spread–error
+
+Both figures use a 3×3 layout (a–i). Rows show Case 50 (a–c), Case 105 (d–f) and Case 160 (g–i). Columns show posterior SD of ln K, absolute reconstruction error and their scatterplot. Filter the [per-case statistics](tables/Fig5_spread_5000.csv) to `variable=lnK` and select `SVI` for Fig. 8 or `NUTS` for Fig. S19.
+
+### [Three-case means and additional head diagnostics](tables/Fig5_spread_5000_means.csv)
 
 | Method | Field | Pearson r | CV SD | CV error | Jaccard 10% |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -48,7 +72,7 @@
 | NUTS | lnK | 0.29990 | 0.16625 | 0.94938 | 0.14612 |
 | NUTS | head | 0.27746 | 0.49399 | 0.79293 | 0.08953 |
 
-## [Fig. S4 · K ≥ P75](tables/FigS4.csv)
+## [Fig. S4 · Case 160 and companion results for Cases 50 and 105 · K ≥ P75](tables/FigS4.csv)
 
 | Case | Method | ln K MAE | h MAE | Jaccard | Median SD | Mean width |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -59,7 +83,7 @@
 | 160 | SVI | 0.51642 | 0.29554 | 0.52697 | 0.08386 | 0.32832 |
 | 160 | NUTS | 0.51594 | 0.29572 | 0.53052 | 0.08446 | 0.34152 |
 
-## [Fig. S8 · 72 fits · 1,500 steps · 256 h draws](tables/FigS8_guides.csv)
+## [Fig. S7 · Diagonal vs. full-rank Gaussian guides · 72 fits · 1,500 steps · 256 h draws](tables/FigS8_guides.csv)
 
 | Layout | Prior | Nₕ | Guide | ln K RMSE | SD | G95 % | r | h RMSE | MF6 RMSE |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -67,12 +91,16 @@
 | common | idw | 0 | fullrank | 1.05021 | 0.08905 | 18.23 | 0.22996 | 0.64447 | 0.47393 |
 | common | idw | 300 | diagonal | 1.04119 | 0.08426 | 17.21 | 0.08309 | 0.60645 | 0.45369 |
 | common | idw | 300 | fullrank | 1.04121 | 0.08583 | 17.15 | 0.21888 | 0.60642 | 0.45364 |
-| table2 | idw | 300 | diagonal | 1.04208 | 0.08419 | 17.32 | 0.07251 | 0.60725 | 0.39733 |
-| table2 | idw | 300 | fullrank | 1.04207 | 0.08657 | 17.27 | 0.24262 | 0.60725 | 0.39759 |
-| table2 | learned | 300 | diagonal | 0.91674 | 0.08434 | 21.16 | 0.09820 | 0.59591 | 0.27349 |
-| table2 | learned | 300 | fullrank | 0.91672 | 0.08673 | 20.86 | 0.29472 | 0.59592 | 0.27366 |
+| representative | idw | 300 | diagonal | 1.04208 | 0.08419 | 17.32 | 0.07251 | 0.60725 | 0.39733 |
+| representative | idw | 300 | fullrank | 1.04207 | 0.08657 | 17.27 | 0.24262 | 0.60725 | 0.39759 |
+| representative | learned | 300 | diagonal | 0.91674 | 0.08434 | 21.16 | 0.09820 | 0.59591 | 0.27349 |
+| representative | learned | 300 | fullrank | 0.91672 | 0.08673 | 20.86 | 0.29472 | 0.59592 | 0.27366 |
 
-## [Table 2 · 50, 105, 160 · 10 methods](tables/Table2_complete.csv)
+## [Table S6 · Nine methods on Cases 50, 105 and 160](tables/Table2_complete_by_case.csv)
+
+The [three-case means](tables/Table2_complete.csv) below use the nine methods in Table S6. Exclude `randomized_map` from the 30 archived case rows to select these 27 rows. The historical nine-method flag uses a different set.
+
+**Fig. 6** compares Joint SVI, ES-MDA, KL-DNN, VI-DGP and PICD with the synthetic truth in the three cases. Fig. S18 shows the classical baselines. The final two columns below use the common MODFLOW 6 solver for all methods.
 
 | Method | h source | ln K RMSE | R² | SD | G95 % | h RMSE | h R² | MF6 RMSE | MF6 R² |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -81,24 +109,41 @@
 | 1-pass ES | forward150 | 1.04320 | 0.53741 | — | — | 0.60802 | 0.95315 | 0.41332 | 0.97683 |
 | PINN-MAP | PINN-MAP | 1.06919 | 0.51716 | — | — | 0.62219 | 0.95011 | 0.46421 | 0.97006 |
 | ES-MDA | forward150_draw_mean | 0.92137 | 0.63882 | 0.07999 | 19.35 | 0.60114 | 0.95402 | 0.29594 | 0.98847 |
-| Randomized MAP | forward150_draw_mean | 0.91732 | 0.64199 | 0.08553 | 20.50 | 0.59634 | 0.95472 | 0.27415 | 0.99030 |
 | VI-DGP | forward150_draw_mean | 1.31094 | 0.26711 | 0.11008 | 15.19 | 0.62973 | 0.94999 | 0.57068 | 0.95859 |
 | KL-DNN | kldnn | 0.92969 | 0.63288 | 0.08443 | 20.22 | 0.45478 | 0.97287 | 0.30731 | 0.98821 |
 | PICD | picd | 1.02548 | 0.55158 | — | — | 0.26994 | 0.99116 | 0.30971 | 0.98788 |
 | Joint SVI | forward150_draw_mean | 0.91678 | 0.64210 | 0.08287 | 20.59 | 0.59509 | 0.95486 | 0.27649 | 0.99010 |
 
-## [Table S6 · 15 cases · 231 K + 300 h](tables/TableS6_15cases.csv)
+## [Table 3 · Modern inversion methods on 15 held-out cases (Section 3.3)](tables/TableS6_15cases.csv)
+
+Each case has 231 direct ln K observations and 300 heads. The seven rows below correspond to Table 3 and Fig. S16. The [per-case file](tables/TableS6_by_case.csv) also contains 15 sensitivity runs with `method=constant_1.00`. Exclude those runs for the 105 reported case rows.
 
 | Method | Fits/case | ln K RMSE | R² | SD | G95 % | h RMSE | h R² | MF6 RMSE | MF6 R² | s | Timing |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Joint SVI · IDW | 3 | 0.91650 | 0.51047 | 0.08414 | 20.00 | 0.49223 | 0.96718 | 0.41247 | 0.97739 | 1.02837 | retimed |
 | SVI · constant 0.18 | 3 | 1.20007 | 0.07286 | 0.08386 | 11.06 | 0.50715 | 0.96527 | 0.42661 | 0.97584 | 1.03111 | new |
-| SVI · constant 1.00 | 3 | 1.34401 | -0.23950 | 0.10079 | 13.97 | 0.51519 | 0.96466 | 1.76852 | -1.90921 | 1.03094 | new |
 | ES-MDA | 1 | 0.91716 | 0.50971 | 0.08034 | 18.78 | 0.49436 | 0.96693 | 0.41563 | 0.97689 | 0.90600 | new |
 | Randomized MAP | 1 | 0.91693 | 0.50978 | 0.08572 | 19.87 | 0.49229 | 0.96718 | 0.41205 | 0.97742 | 35.89550 | new |
 | VI-DGP | 1 | 1.11542 | 0.26997 | 0.10760 | 17.07 | 0.50968 | 0.96514 | 0.49536 | 0.96634 | 5.84563 | new |
 | KL-DNN | 1 | 0.91295 | 0.51580 | 0.08599 | 19.72 | 0.37067 | 0.98113 | 0.32346 | 0.98629 | 0.18463 | archived |
 | PICD | 1 | 0.90135 | 0.52691 | — | — | 0.21135 | 0.99425 | 0.27120 | 0.99002 | 7.31603 | archived |
+
+## [Fig. 7 · Controlled forward-surrogate ablation](../exp_clean_ablations_20261219/forward_ablation_scenario.csv)
+
+The CNN, Encoder–Decoder, data-only U-Net and PDE-only U-Net were selected at epochs **130, 76, 104 and 128**, respectively. Each used the 120/30 split and a 150-case refit. The [90 case rows](../exp_clean_ablations_20261219/forward_ablation_cases.csv) include the epoch-144 main model and the hard-BC control alongside those four models.
+
+| Scenario | Data-only residual | PDE-only residual | Ratio |
+| --- | ---: | ---: | ---: |
+| Smooth | 54,288.54 | 378.31 | 143.50× |
+| Mixed-scale | 83,064.06 | 494.54 | 167.96× |
+| Channelized | 10,153.78 | 117.20 | 86.64× |
+| All 15 cases | 49,168.79 | 330.02 | 148.99× |
+
+The ratios divide the data-only mean squared flow-balance residual by the PDE-only mean. The reduction was **87–168×** across scenarios and **149×** pooled. Using the epoch-144 soft-BC model as the denominator (429.19) gives **115×** pooled. See the [unrounded results](../exp_clean_ablations_20261219/forward_ablation_summary.json).
+
+## [Figs. S8 and S14 · Controlled hard-BC ablation](../exp_clean_ablations_20261219/hardbc_clean_3case.csv)
+
+Fig. S8 shows the channelized case (160). Fig. S14 covers Cases 50, 105 and 160. Each case used hard BC (epoch 187), soft BC (epoch 144) and data only (epoch 104). For each fit, the surrogate and MODFLOW 6 used the same 64 draws selected from 512 SVI samples. The [summary](../exp_clean_ablations_20261219/hardbc_clean_summary.json) counts **576** paired draw evaluations (3 × 3 × 64) and 9 runs at posterior mean ln K, for 585 MODFLOW 6 runs.
 
 ## [Constant prior · 15 cases × 3 seeds](tables/constant.csv)
 
@@ -172,7 +217,7 @@
 | 0.18000 | 12 | 0.50000 | 1.03959 | 0.53575 | 0.04793 | 10.10 | 0.60076 | 0.95265 | 0.46169 | 0.97263 | 3.95 |
 | 0.18000 | 12 | 2.00000 | 1.04468 | 0.53221 | 0.12716 | 25.38 | 0.61683 | 0.95042 | 0.45643 | 0.97316 | 10.35 |
 
-## [Table S9 · 3 cases × 3 seeds × 64 draws · RMSE (m)](tables/TableS9_mf6_64draws.csv)
+## [Table S9, part A · Fig. S17a · 3 cases × 3 seeds × 64 draws · RMSE (m)](tables/TableS9_mf6_64draws.csv)
 
 | Mode | Nₕ | Surrogate RMSE(mean h) | MF6 RMSE(mean h) | MF6 at mean ln K | Draw discrepancy | Pooled discrepancy | MF6 ET95 % | Surrogate mean(draw RMSE) | MF6 mean(draw RMSE) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -205,7 +250,7 @@
 | 107 | 20260928 | -49.58375 | 11.80497 | 1.17651 | 5.74e-06 | 5.8e-07 |
 | 107 | 20260929 | -65.29335 | 11.80497 | 1.34630 | 6.03e-06 | 5.43e-07 |
 
-## [MF6 · Table S6 · case 54 · constant ρ 1](tables/TableS6_case54_direct.csv)
+## [MF6 · Additional constant-prior sensitivity check · Case 54 · ρ = 1](tables/TableS6_case54_direct.csv)
 
 | Nₕ | Seed | Max h | h RMSE | MF6 RMSE | Max abs. Δ vs direct (m) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -216,7 +261,9 @@
 | 300 | 20260928 | 476.54879 | 0.52743 | 20.91177 | 9.87e-06 |
 | 300 | 20260929 | 473.37292 | 0.52892 | 20.78290 | 8.48e-06 |
 
-## [Verification](checks/verification.json)
+## [Verification of the original benchmark runs](checks/verification.json)
+
+The counts below describe the full synthetic runs before exclusion of large caches. They exclude the separate controlled ablations.
 
 | Check | Value | Check | Value |
 | --- | ---: | ---: | ---: |
@@ -224,11 +271,11 @@
 | [MF6 binary matches](checks/chunk3b_frozen.csv) | 270/270 | Fig. 4 reused / max abs. Δ | 45 / 0 |
 | [Nested fits](m3/nested_fits.csv) / reused | 540 / 90 | Eff new / K-only shared | 45 / 45 |
 | [Fig. S13 fits](tables/FigS13_fits.csv) / shared | 90 / 18 | New fits / new MF6 | 657 / 3537 |
-| [S9 rows](physical/draws.csv) / unique / shared | 3456 / 2880 / 576 | Max posterior replay Δ | 0.00000 |
-| [Grid score Δ](m3/sweep.json) | 0 | [S8 aggregation Δ](m3/nk_s8.csv) | 9.63e-15 |
-| [Fig. S8 fits](tables/FigS8_all.csv) | 72 | [Fig. S16 fields](tables/FigS16_fields.csv) | 210 |
-| [Table 2 case rows](tables/Table2_complete_by_case.csv) | 30 | [Dependency rows](tables/Table2_classical_dependency.csv) | 12 |
-| [S6 case rows](tables/TableS6_by_case.csv) | 120 | [IDW retimed](m2/idw_timing.csv) | 45 |
+| [Table S9, part A draw rows](physical/draws.csv) / unique / shared | 3456 / 2880 / 576 | Max posterior replay Δ | 0.00000 |
+| [Grid score Δ](m3/sweep.json) | 0 | [Table S8 aggregation Δ](m3/nk_s8.csv) | 9.63e-15 |
+| [Fig. S7 fits](tables/FigS8_all.csv) | 72 | [Fig. S16 fields](tables/FigS16_fields.csv) | 210 |
+| [Three-case archive rows, including randomized MAP](tables/Table2_complete_by_case.csv) | 30 | [Dependency rows](tables/Table2_classical_dependency.csv) | 12 |
+| [15-case archive rows, including the ρ = 1 control](tables/TableS6_by_case.csv) | 120 | [IDW retimed](m2/idw_timing.csv) | 45 |
 | Retiming max ln K RMSE Δ | 1.31e-06 | Retiming max h RMSE Δ | 1.64e-06 |
 | NUTS chains / retained | 12 / 24000 | [Matched draws](m1/replay.csv) | 30000 |
 | NPZ / numeric arrays | 2459 / 29773 | Array elements | 553867550 |
